@@ -1,0 +1,48 @@
+import random
+with open("words.txt", "r") as f:
+    wordlist = f.read().split()
+    
+# This is Hangman game. The idea of the game is that a computer chooses a random word out of the list and a player has to guess this word in a few attempts. The player either guesses the word or loses.
+
+secret_word = random.choice(wordlist)
+
+# The word was chosen. Now we have to create both a list of the letters and a variable with a number of the letters.
+
+letters_word = list(secret_word)
+length_word = len(secret_word)
+print(f"The number of letters in the word is {length_word}.")
+
+# Here we have to print underscores on the screen for a better gameplay. But to change underscores in entered letters later, we create a list.
+
+hidden_letters = ["_"] * length_word
+print(" ".join(hidden_letters))
+
+# In this version, there are 10 attempts to guess the word. 
+
+attempts = 10
+print(f"You have {attempts} attempts.")
+
+# For cycle checks if there is an entered letter in the word while the attempts are left. If the user misguesses, the attempt decreases by one. If the user guesses the letter, the number of attempts stays the same.
+
+while attempts > 0:
+	user_input = input("Enter the letter:").lower()
+	found = False
+	for i in range(length_word):
+		if letters_word[i] == user_input:
+			hidden_letters[i] = user_input
+			found = True
+	print(" ".join(hidden_letters))
+	if not found:
+			attempts -= 1
+			print("Unfortunately, there is no such letter!")
+			print(f"There are {attempts} attempts left.")
+	if hidden_letters == letters_word:
+			break
+
+# If all letters are guessed, the user wins. If not — the user loses and sees the guessed word.	
+								
+if hidden_letters == letters_word:
+	print("Congrats! You have won!")
+else:
+	print("You have lost! Try again!")
+	print(secret_word)
