@@ -31,4 +31,12 @@ input and output of variables, data types, while cycle, arithmetic operations.
 
 ## Part C is completed:
 
+Problem solved:
+Finds the required monthly savings rate to save up a 25% down payment within 36 months, taking into account investment return and semi-annual salary raises.
+
+How it works:
+1) Accepts user's input: house price, initial savings, annual return in decimal, starting annual salary, semi-annual raise rate.
+2) Uses binary search to test candidate monthly savings rates over a 36-month period with semi-annual salary raises and investment returns.
+3) Outputs the required monthly savings percentage if possible within 36 months, or reports that it is not possible.
+
 There were used input and output of variables, data types, while cycle, arithmetic operations and bisection search.
