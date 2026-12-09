@@ -40,3 +40,16 @@ How it works:
 3) Outputs the required monthly savings percentage if possible within 36 months, or reports that it is not possible.
 
 There were used input and output of variables, data types, while cycle, arithmetic operations and bisection search.
+
+## Problem Set 2 — Problem 1
+
+Problem solved:
+Runs a simple word-guessing game where the player tries to guess a randomly chosen word from `words.txt` within 10 attempts.
+
+How it works:
+1) Loads words from `words.txt`, picks a random secret word, and displays its length along with underscores for hidden letters.
+2) Prompts the player to enter a letter (converted to lowercase) and reveals matching positions while keeping attempts unchanged on a hit or decreasing them by 1 on a miss.
+3) Ends early if all letters are guessed (`Congrats! You have won!`) or finishes after 10 failed attempts, revealing the secret word if the player loses.
+
+Used syntax:
+import, with open, read, split, variables, data types, lists, input, print, f-strings, lower, join, len, range, random.choice, conditionals, boolean flag, while and for loops, break, operators
